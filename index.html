@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAME JAM 2026 • GameSmith Club | Geethanjali College</title>
+  <meta name="description" content="Experience GAME JAM 2026 at Geethanjali College of Engineering and Technology. Brought to you by GameSmith Club. Build, code, play, and win exciting prizes on 13 October 2026.">
+  <meta name="keywords" content="Game Jam 2026, GameSmith Club, Geethanjali College, GCET, Game Development, Hackathon, Indie Games">
+  <meta property="og:title" content="GAME JAM 2026 • Geethanjali College">
+  <meta property="og:description" content="Scroll-based interactive experience for Game Jam 2026. Join the ultimate game development hackathon at Geethanjali College campus.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f5efe6">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-badge">GAME JAM</div>
+      <div class="brand-info">
+        <span class="brand-title">GAME JAM 2026</span>
+        <span class="brand-subtitle">Geethanjali College • GameSmith Club</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#heroTrack" class="nav-link">Animation</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#pillars" class="nav-link">6 Pillars</a></li>
+      <li><a href="#venue" class="nav-link">Venue</a></li>
+      <li><a href="#qrcode" class="nav-link">QR Code</a></li>
+      <li><a href="#schedule" class="nav-link">Schedule</a></li>
+      <li><a href="#faq" class="nav-link">Rules & FAQ</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="sound-toggle" id="soundToggleBtn" title="Toggle Sound Effects" aria-label="Toggle Retro Audio">
+        <span>🎮</span>
+        <span class="sound-status">Audio: OFF</span>
+      </button>
+      <button class="btn-nav-cta open-register-modal" id="navRegisterBtn">
+        <span>Register Now</span>
+        <span>→</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SCROLL ANIMATION STAGE (HERO) -->
+  <main>
+    <section class="hero-scroll-track" id="heroTrack" aria-label="Interactive Scroll Animation">
+      <div class="canvas-sticky-container">
+
+        <!-- Preloader Screen -->
+        <div class="preloader-overlay" id="preloaderOverlay">
+          <div class="loader-card">
+            <div class="loader-pixel-icon">🎮</div>
+            <h2 class="loader-title">LOADING GAME JAM</h2>
+            <p class="loader-subtitle">Preparing 300 animation frames for smooth interactive scrolling...</p>
+            <div class="loader-progress-track">
+              <div class="loader-progress-bar" id="loaderProgressBar"></div>
+            </div>
+            <div class="loader-stats">
+              <span id="loaderPercentText">0%</span>
+              <span id="loaderFrameCount">0 / 300 FRAMES</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Canvas Renderer -->
+        <canvas id="animationCanvas" width="1280" height="720"></canvas>
+
+        <!-- Live Telemetry HUD -->
+        <div class="scroll-hud" id="scrollHud">
+          <div class="hud-item">
+            <span class="hud-label">Frame</span>
+            <span class="hud-value" id="hudFrameNum">001</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-item">
+            <span class="hud-label">Scroll</span>
+            <span class="hud-value" id="hudProgressPercent">0%</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-badge">
+            <span class="hud-badge-dot"></span>
+            <span>LIVE SCRUB</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Phase Story Cards -->
+        <div class="phase-card top-right" id="phase1Card">
+          <div class="phase-tag">▶ Stage 01 // Welcome</div>
+          <h3 class="phase-title">Game Jam 2026 Is Here</h3>
+          <p class="phase-desc">Brought to you by the GameSmith Club at Geethanjali College. Ready your game dev skills for the most thrilling creative marathon.</p>
+        </div>
+
+        <div class="phase-card bottom-left" id="phase2Card">
+          <div class="phase-tag">▶ Stage 02 // Power On</div>
+          <h3 class="phase-title">The Controller Awakens</h3>
+          <p class="phase-desc">Grab your gamepad, open your IDE, and bring your wildest gameplay mechanics to life within a high-octane 24-hour sprint.</p>
+        </div>
+
+        <div class="phase-card top-right" id="phase3Card">
+          <div class="phase-tag">▶ Stage 03 // 6 Core Pillars</div>
+          <h3 class="phase-title">The Wheel of Opportunities</h3>
+          <p class="phase-desc">Learn new things, enjoy playing games, build awesome titles, showcase your skills, meet peers, and win exciting prizes!</p>
+        </div>
+
+        <div class="phase-card bottom-left" id="phase4Card">
+          <div class="phase-tag">▶ Stage 04 // Save The Date</div>
+          <h3 class="phase-title">13 October 2026</h3>
+          <p class="phase-desc">Geethanjali College Campus is set to host developers, artists, and creators. Scroll below to register your team and view complete event details!</p>
+        </div>
+
+        <!-- Bottom Controls Bar -->
+        <div class="canvas-controls-bar">
+          <button class="control-btn" id="btnToggleAutoplay" title="Auto-play sequence" aria-label="Auto-play sequence">▶</button>
+          
+          <div class="checkpoints-list">
+            <button class="checkpoint-chip active" data-checkpoint="intro" data-frame="1">01. Intro</button>
+            <button class="checkpoint-chip" data-checkpoint="awaken" data-frame="75">02. Awaken</button>
+            <button class="checkpoint-chip" data-checkpoint="pillars" data-frame="150">03. 6 Pillars</button>
+            <button class="checkpoint-chip" data-checkpoint="finale" data-frame="300">04. Date & Venue</button>
+          </div>
+
+          <div class="scroll-prompt-indicator">
+            <div class="scroll-mouse-icon">
+              <div class="scroll-mouse-wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTENT WRAPPER -->
+    <div class="content-wrapper" id="about">
+      <div class="section-container">
+
+        <!-- EVENT HERO RECAP BANNER -->
+        <div class="event-hero-banner">
+          <div class="banner-content-grid">
+            <div class="banner-info-col">
+              <div class="banner-org-tag">
+                <span>⚡</span>
+                <span>Brought to you by <strong>GameSmith Club</strong> by <strong>Geethanjali College of Engineering and Technology</strong></span>
+              </div>
+              <h1 class="banner-title">GAME JAM <span class="accent-red">2026</span></h1>
+              <p class="banner-description">
+                Unite with fellow programmers, designers, musicians, and game enthusiasts for an adrenaline-fueled hackathon. Craft an original game from scratch, conquer unique theme challenges, and showcase your masterpiece to industry mentors.
+              </p>
+
+              <div class="banner-meta-items">
+                <div class="meta-box">
+                  <div class="meta-icon">📅</div>
+                  <div>
+                    <div class="meta-text-title">Event Date</div>
+                    <div class="meta-text-value">13 October 2026</div>
+                  </div>
+                </div>
+                <div class="meta-box">
+                  <div class="meta-icon">📍</div>
+                  <div>
+                    <div class="meta-text-title">Location</div>
+                    <div class="meta-text-value">Geethanjali College Campus</div>
+                  </div>
+                </div>
+                <div class="meta-box">
+                  <div class="meta-icon">👥</div>
+                  <div>
+                    <div class="meta-text-title">Team Size</div>
+                    <div class="meta-text-value">1 to 4 Members</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="banner-ctas">
+                <button class="btn-primary-large open-register-modal">
+                  <span>Register Your Squad</span>
+                  <span>🚀</span>
+                </button>
+                <a href="#pillars" class="btn-secondary-large">
+                  <span>Explore 6 Pillars</span>
+                  <span>↓</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Countdown Timer Card -->
+            <div class="countdown-card">
+              <div class="countdown-kicker">⏳ COUNTDOWN TO GAME JAM</div>
+              <div class="countdown-grid">
+                <div class="countdown-unit">
+                  <div class="countdown-num" id="countDays">00</div>
+                  <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-unit">
+                  <div class="countdown-num" id="countHours">00</div>
+                  <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-unit">
+                  <div class="countdown-num" id="countMins">00</div>
+                  <div class="countdown-label">Mins</div>
+                </div>
+                <div class="countdown-unit">
+                  <div class="countdown-num" id="countSecs">00</div>
+                  <div class="countdown-label">Secs</div>
+                </div>
+              </div>
+              <div class="countdown-subtext">
+                📍 Target Kickoff: <strong>13 October 2026, 09:00 AM IST</strong><br>
+                Geethanjali College of Engineering and Technology
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THE 6 WHEEL PILLARS -->
+        <section class="section-container-inner" id="pillars">
+          <div class="section-header">
+            <span class="section-kicker">THE 6 HIGHLIGHTS</span>
+            <h2 class="section-heading">Everything You Experience at <span>Game Jam</span></h2>
+            <p class="section-subheading">
+              Directly represented on the official event wheel: each spoke represents an essential pillar crafted by the GameSmith Club to accelerate your game development journey.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <!-- 1. Learn New Things -->
+            <div class="pillar-card">
+              <div class="pillar-icon-box">💡</div>
+              <span class="pillar-badge">PILLAR 01</span>
+              <h3 class="pillar-title">Learn New Things</h3>
+              <p class="pillar-text">
+                Level up your technical prowess with hands-on sessions on modern game engines, shader magic, procedural generation, and game math.
+              </p>
+              <ul class="pillar-perks">
+                <li>Hands-on engine clinics (Godot, Unity, Unreal)</li>
+                <li>Live debugging & mentor assistance</li>
+                <li>Game architecture & design principles</li>
+              </ul>
+            </div>
+
+            <!-- 2. Enjoy Playing Games -->
+            <div class="pillar-card">
+              <div class="pillar-icon-box">🎮</div>
+              <span class="pillar-badge">PILLAR 02</span>
+              <h3 class="pillar-title">Enjoy Playing Games</h3>
+              <p class="pillar-text">
+                Take breathers at the dedicated gaming lounges. Test community indie creations, challenge friends in retro arcade tourneys, and discover fresh mechanics.
+              </p>
+              <ul class="pillar-perks">
+                <li>Dedicated playtest arcade stations</li>
+                <li>Retro multiplayer corner (Smash, Mario Kart)</li>
+                <li>Community indie showcase showcase</li>
+              </ul>
+            </div>
+
+            <!-- 3. Build Awesome Games -->
+            <div class="pillar-card">
+              <div class="pillar-icon-box">⚙️</div>
+              <span class="pillar-badge">PILLAR 03</span>
+              <h3 class="pillar-title">Build Awesome Games</h3>
+              <p class="pillar-text">
+                Experience the magic of taking a blank canvas to a fully playable game. Work under a surprise creative theme and test your rapid prototyping skills.
+              </p>
+              <ul class="pillar-perks">
+                <li>Secret theme revealed at kickoff</li>
+                <li>Build in any engine or framework</li>
+                <li>Publish directly to itch.io</li>
+              </ul>
+            </div>
+
+            <!-- 4. Showcase Skills -->
+            <div class="pillar-card">
+              <div class="pillar-icon-box">🌟</div>
+              <span class="pillar-badge">PILLAR 04</span>
+              <h3 class="pillar-title">Showcase Skills</h3>
+              <p class="pillar-text">
+                Pitch your game live to our panel of veteran game designers and studio founders. Receive detailed feedback, portfolio reviews, and industry spotlight.
+              </p>
+              <ul class="pillar-perks">
+                <li>Stage demo & live gameplay pitches</li>
+                <li>Jury evaluations & design critiques</li>
+                <li>Feature in GameSmith Club YouTube & Socials</li>
+              </ul>
+            </div>
+
+            <!-- 5. Meet New People -->
+            <div class="pillar-card">
+              <div class="pillar-icon-box">👥</div>
+              <span class="pillar-badge">PILLAR 05</span>
+              <h3 class="pillar-title">Meet New People</h3>
+              <p class="pillar-text">
+                Connect with artists looking for coders, composers seeking storytellers, and indie enthusiasts sharing your passion for gaming.
+              </p>
+              <ul class="pillar-perks">
+                <li>Pre-jam squad matchmaking mixer</li>
+                <li>Active GameSmith Discord community</li>
+                <li>Long-term project collaborations</li>
+              </ul>
+            </div>
+
+            <!-- 6. Win Exciting Prizes -->
+            <div class="pillar-card">
+              <div class="pillar-icon-box">🏆</div>
+              <span class="pillar-badge">PILLAR 06</span>
+              <h3 class="pillar-title">Win Exciting Prizes</h3>
+              <p class="pillar-text">
+                Compete across multiple award categories: Best Game, Best Art & Audio, Most Innovative Mechanic, and Community Choice!
+              </p>
+              <ul class="pillar-perks">
+                <li>Cash prizes & hardware accessories</li>
+                <li>Prestigious custom Game Jam trophies</li>
+                <li>Official certificates & swags for all teams</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- VENUE & CAMPUS DETAILS -->
+        <section class="section-container-inner" id="venue" style="margin-top: 6rem;">
+          <div class="section-header">
+            <span class="section-kicker">HOST CAMPUS</span>
+            <h2 class="section-heading">Geethanjali College of <span>Engineering & Technology</span></h2>
+            <p class="section-subheading">
+              Our state-of-the-art campus provides top-tier computing labs, gigabit internet, auditoriums, and dedicated dev zones for participants.
+            </p>
+          </div>
+
+          <div class="venue-grid">
+            <div class="venue-details-card">
+              <div>
+                <h3 class="venue-college-name">Geethanjali College of Engineering and Technology (GCET)</h3>
+                <p class="venue-subtitle">Cheeryal (V), Keesara (M), Medchal Dist, Hyderabad, Telangana — 501301</p>
+
+                <div class="venue-features-list">
+                  <div class="venue-feature-item">
+                    <div class="venue-feature-icon">🏢</div>
+                    <div>
+                      <div class="venue-feature-title">High-Performance Computing Hubs</div>
+                      <div class="venue-feature-desc">Workstations equipped with dedicated GPUs, high-refresh displays, and all major game engines pre-configured.</div>
+                    </div>
+                  </div>
+                  <div class="venue-feature-item">
+                    <div class="venue-feature-icon">⚡</div>
+                    <div>
+                      <div class="venue-feature-title">Uninterrupted Power & Gigabit LAN</div>
+                      <div class="venue-feature-desc">Dual backup generators and enterprise Wi-Fi 6 coverage to keep your builds flowing with zero downtime.</div>
+                    </div>
+                  </div>
+                  <div class="venue-feature-item">
+                    <div class="venue-feature-icon">🍕</div>
+                    <div>
+                      <div class="venue-feature-title">Food, Caffeine & Chill Zones</div>
+                      <div class="venue-feature-desc">Complimentary meals, energy drinks, snacks, and quiet sleeping/relaxation lounges throughout the event.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="venue-travel-guide">
+                🚗 <strong>Transit Note:</strong> College shuttle buses will operate from major transit points across the city to Geethanjali College campus. Public transport and cab pickups available throughout.
+              </div>
+            </div>
+
+            <!-- Visual Campus Card -->
+            <div class="venue-visual-card">
+              <div>
+                <div class="map-mockup-frame">
+                  <div class="map-grid-pattern"></div>
+                  <div class="map-pin-pulse">
+                    <div class="map-pin-badge">
+                      <span>📍</span>
+                      <span>GCET CAMPUS LABS</span>
+                    </div>
+                    <div class="map-coordinates">17.5198° N, 78.6180° E</div>
+                  </div>
+                </div>
+
+                <h4 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 0.6rem;">Visit Geethanjali College</h4>
+                <p style="font-size: 0.92rem; color: #d1d5db; line-height: 1.5; margin-bottom: 1.5rem;">
+                  A premier engineering institution fostering innovation, hackathons, and creative technical clubs like GameSmith.
+                </p>
+              </div>
+
+              <div class="venue-action-buttons">
+                <a href="https://maps.google.com/?q=Geethanjali+College+of+Engineering+and+Technology" target="_blank" rel="noopener noreferrer" class="btn-directions">
+                  Open in Google Maps ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DEDICATED QR CODE SECTION (USER REQUIREMENT) -->
+        <section class="section-container-inner" id="qrcode" style="margin-top: 6rem;">
+          <div class="qr-section-container">
+            <div class="qr-box-wrapper">
+              <span class="qr-kicker">EVENT ACCESS // OFFICIAL PORTAL</span>
+              <h2 class="qr-title">Scan or Insert QR Code</h2>
+              <p class="qr-desc">
+                This dedicated space is reserved for your official event QR code (for check-ins, Discord server, or registration). You can test or upload any QR image below, or leave it ready for print.
+              </p>
+
+              <!-- The Customizable QR Slot Container -->
+              <div class="qr-frame-slot" id="qrFrameSlot" title="Click or Drag-and-Drop a QR code image here">
+                <span class="qr-slot-badge">QR CODE ZONE</span>
+
+                <!-- Default Placeholder Graphic -->
+                <div class="qr-placeholder-content" id="qrPlaceholderContent">
+                  <svg class="qr-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                    <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                    <line x1="17" y1="7" x2="17.01" y2="7"></line>
+                    <line x1="7" y1="17" x2="7.01" y2="17"></line>
+                    <line x1="17" y1="17" x2="17.01" y2="17"></line>
+                    <line x1="10" y1="10" x2="14" y2="10"></line>
+                    <line x1="10" y1="14" x2="14" y2="14"></line>
+                  </svg>
+                  <div class="qr-placeholder-text">[ INSERT QR CODE HERE ]</div>
+                  <div class="qr-placeholder-sub">Click to browse or Drag & Drop image</div>
+                </div>
+
+                <!-- Active Uploaded QR Preview -->
+                <img id="insertedQrImage" alt="Inserted QR Code">
+              </div>
+
+              <!-- QR Controls -->
+              <div class="qr-uploader-controls">
+                <input type="file" id="qrFileInput" accept="image/*">
+                <button class="btn-upload-qr" id="btnUploadQr">
+                  <span>📁 Upload / Replace QR Code</span>
+                </button>
+                <button class="btn-reset-qr" id="btnResetQr">
+                  <span>↺ Reset Placeholder</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EVENT SCHEDULE & TIMELINE -->
+        <section class="section-container-inner" id="schedule" style="margin-top: 6rem;">
+          <div class="section-header">
+            <span class="section-kicker">ROADMAP</span>
+            <h2 class="section-heading">Schedule of <span>13 October 2026</span></h2>
+            <p class="section-subheading">
+              Plan your game jam journey from morning check-in to evening demos and awards.
+            </p>
+          </div>
+
+          <div class="timeline-container">
+            <!-- 08:30 AM -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <span class="timeline-time-badge">08:30 AM – 09:30 AM</span>
+                <h3 class="timeline-title">Participant Check-in & Breakfast</h3>
+                <p class="timeline-desc">Check in at Geethanjali College auditorium, collect your developer badges & kit, set up your workstation, and grab breakfast.</p>
+              </div>
+            </div>
+
+            <!-- 09:30 AM -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <span class="timeline-time-badge">09:30 AM – 10:30 AM</span>
+                <h3 class="timeline-title">Opening Keynote & Secret Theme Reveal</h3>
+                <p class="timeline-desc">Welcome address by GameSmith Club faculty & leads. The official Game Jam 2026 theme and special modifier constraints are unveiled!</p>
+              </div>
+            </div>
+
+            <!-- 10:30 AM -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <span class="timeline-time-badge">10:30 AM – 02:00 PM</span>
+                <h3 class="timeline-title">Hacking Sprint Begins: Brainstorm & Core Mechanics</h3>
+                <p class="timeline-desc">Ideate your gameplay loop, draft game design docs, set up Git repos, and start prototyping basic character controllers and environments.</p>
+              </div>
+            </div>
+
+            <!-- 02:00 PM -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <span class="timeline-time-badge">02:00 PM – 05:00 PM</span>
+                <h3 class="timeline-title">Lunch & Mentor Clinic Round 1</h3>
+                <p class="timeline-desc">Enjoy campus lunch, then sit down with mentor game programmers and artists for troubleshooting, scope control, and technical advice.</p>
+              </div>
+            </div>
+
+            <!-- 05:00 PM -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <span class="timeline-time-badge">05:00 PM – 07:00 PM</span>
+                <h3 class="timeline-title">Alpha Playtesting & Bug Hunting</h3>
+                <p class="timeline-desc">Cross-table playtesting session! Swap games with neighboring teams to gather real gameplay feedback and crush critical bugs.</p>
+              </div>
+            </div>
+
+            <!-- 07:00 PM -->
+            <div class="timeline-item">
+              <div class="timeline-node"></div>
+              <div class="timeline-content-card">
+                <span class="timeline-time-badge">07:00 PM – 09:00 PM</span>
+                <h3 class="timeline-title">Submission Deadline, Live Showcase & Awards</h3>
+                <p class="timeline-desc">Final build uploads to itch.io, live 2-minute stage play-throughs before the jury, followed by the grand prize distribution and photo ceremony!</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RULES & FAQ -->
+        <section class="section-container-inner" id="faq" style="margin-top: 6rem;">
+          <div class="section-header">
+            <span class="section-kicker">QUESTIONS & GUIDELINES</span>
+            <h2 class="section-heading">Frequently Asked <span>Questions</span></h2>
+            <p class="section-subheading">
+              Everything you need to know about game engines, team sizes, assets, and eligibility.
+            </p>
+          </div>
+
+          <div class="faq-grid">
+            <div class="faq-card">
+              <h3 class="faq-question">What game engines can we use?</h3>
+              <p class="faq-answer">
+                Any engine or tool you like! Unity, Unreal Engine 5, Godot, GameMaker, Defold, HTML5/Canvas/Phaser, Pygame, or your own custom C++/Rust engine.
+              </p>
+            </div>
+
+            <div class="faq-card">
+              <h3 class="faq-question">Who is eligible to participate?</h3>
+              <p class="faq-answer">
+                Any student, hobbyist, or indie game developer! You can participate solo or form teams of up to 4 members. Cross-college teams are completely welcome.
+              </p>
+            </div>
+
+            <div class="faq-card">
+              <h3 class="faq-question">Can we use third-party assets?</h3>
+              <p class="faq-answer">
+                Yes, as long as you have the legal right or open license (e.g. Kenney.nl, CC0 audio). The core gameplay code and theme implementation must be crafted during the jam.
+              </p>
+            </div>
+
+            <div class="faq-card">
+              <h3 class="faq-question">What should we bring with us?</h3>
+              <p class="faq-answer">
+                Bring your laptop/PC setup, power cords, multi-plug extension, gamepads if desired, and college ID card. High-speed LAN, Wi-Fi, and desks are provided by Geethanjali College.
+              </p>
+            </div>
+
+            <div class="faq-card">
+              <h3 class="faq-question">How are submissions judged?</h3>
+              <p class="faq-answer">
+                Games are rated on five pillars: (1) Adherence to the secret theme, (2) Gameplay fun & mechanics, (3) Visual aesthetics, (4) Audio design, and (5) Originality/Innovation.
+              </p>
+            </div>
+
+            <div class="faq-card">
+              <h3 class="faq-question">Is there a registration fee?</h3>
+              <p class="faq-answer">
+                Registration is free for all students, sponsored by the GameSmith Club and Geethanjali College of Engineering and Technology!
+              </p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- REGISTRATION MODAL -->
+  <div class="modal-overlay" id="registrationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-window">
+      <button class="modal-close-btn" id="btnCloseModal" aria-label="Close Modal">✕</button>
+      
+      <div class="modal-header">
+        <div class="modal-kicker">REGISTRATION PORTAL</div>
+        <h2 class="modal-title" id="modalTitle">Join Game Jam 2026</h2>
+        <p style="font-size: 0.9rem; color: var(--color-text-muted); margin-top: 0.3rem;">
+          Geethanjali College Campus • 13 October 2026
+        </p>
+      </div>
+
+      <form id="registrationForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regTeamName">Team / Project Name *</label>
+            <input type="text" id="regTeamName" class="form-input" placeholder="e.g. Pixel Forge" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regTeamLead">Team Lead / Solo Name *</label>
+            <input type="text" id="regTeamLead" class="form-input" placeholder="e.g. Alex Hunter" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address *</label>
+            <input type="email" id="regEmail" class="form-input" placeholder="lead@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regPhone">Contact Number *</label>
+            <input type="tel" id="regPhone" class="form-input" placeholder="+91 9876543210" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regCollege">Institution / College *</label>
+            <input type="text" id="regCollege" class="form-input" value="Geethanjali College of Engineering & Tech" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regTeamSize">Team Size *</label>
+            <select id="regTeamSize" class="form-select" required>
+              <option value="1">1 (Solo Developer)</option>
+              <option value="2">2 Members</option>
+              <option value="3">3 Members</option>
+              <option value="4" selected>4 Members (Squad)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="regEngine">Preferred Game Engine</label>
+            <select id="regEngine" class="form-select">
+              <option value="godot">Godot Engine</option>
+              <option value="unity" selected>Unity</option>
+              <option value="unreal">Unreal Engine 5</option>
+              <option value="gamemaker">GameMaker Studio</option>
+              <option value="web">Web / HTML5 / Phaser</option>
+              <option value="custom">Custom Engine / Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regTrack">Experience Track</label>
+            <select id="regTrack" class="form-select">
+              <option value="beginner">Beginner (First or Second Jam)</option>
+              <option value="veteran" selected>Pro / Veteran Jammer</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-form-submit">
+          Confirm Free Registration 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-notice" id="toastNotice" role="status">
+    <span class="toast-icon">⚡</span>
+    <span class="toast-text">Message notification</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-title">GAME JAM 2026</div>
+          <p class="footer-org-credit">
+            Brought to you by <strong>GameSmith Club</strong> by <strong>Geethanjali College of Engineering and Technology</strong>.
+          </p>
+          <p style="font-size: 0.9rem; color: #9ca3af; line-height: 1.5;">
+            Cheeryal Village, Keesara Mandal, Medchal-Malkajgiri District, Telangana, India — 501301.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#heroTrack">Interactive Scroller</a></li>
+            <li><a href="#pillars">The 6 Pillars</a></li>
+            <li><a href="#venue">Venue & Facilities</a></li>
+            <li><a href="#qrcode">QR Code Zone</a></li>
+            <li><a href="#schedule">Day Timeline</a></li>
+            <li><a href="#faq">Rules & FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">GameSmith Club</h4>
+          <ul class="footer-links-list">
+            <li><a href="#">Discord Server</a></li>
+            <li><a href="#">GitHub Organization</a></li>
+            <li><a href="#">itch.io Jam Page</a></li>
+            <li><a href="#">Instagram @gamesmith_gcet</a></li>
+            <li><a href="#">Geethanjali College Website</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 GameSmith Club • Geethanjali College of Engineering & Technology. All rights reserved.
+        </div>
+        <button class="btn-back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+          ↑ Back to Top
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
